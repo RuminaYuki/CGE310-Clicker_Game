@@ -43,12 +43,12 @@ public class SlotUpgradeScript : MonoBehaviour , IPointerClickHandler
         }
         else
         {
-            Debug.LogWarning("äÁè¾º GM_LikesScore.instance");
+            Debug.LogWarning("ï¿½ï¿½è¾º GM_LikesScore.instance");
         }
 
         if (PriceTMP == null && AmountUpgrade == null && _scalePunchUI == null)
         {
-            Debug.Log("Error : ÂÑ§äÁèä´é¡ÓË¹´");
+            Debug.Log("Error : ï¿½Ñ§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¹ï¿½");
             gameObject.SetActive(false);
         }
     }
@@ -102,7 +102,7 @@ public class SlotUpgradeScript : MonoBehaviour , IPointerClickHandler
 
     public int GetPrice()
     {
-        double _price = PriceAddLater + (basePrice * Mathf.Pow(growthRate, level));
+        double _price = Mathf.CeilToInt(PriceAddLater + (basePrice * Mathf.Pow(growthRate, level)));
         price = Convert.ToInt32(_price);
         
         return price;
